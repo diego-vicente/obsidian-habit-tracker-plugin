@@ -22,14 +22,15 @@ export async function writeDataToFile(
 }
 
 /**
- * Replace the content of the first ```dvicente-habit-tracker code block in the file.
+ * Replace the content of the first code block with the given language tag.
  * Returns the updated file content, or null if the block was not found.
  */
-function replaceCodeBlockContent(
+export function replaceCodeBlockContent(
 	fileContent: string,
 	newBlockContent: string,
+	language: string = CODE_BLOCK_LANGUAGE,
 ): string | null {
-	const openTag = "```" + CODE_BLOCK_LANGUAGE;
+	const openTag = "```" + language;
 	const closeTag = "```";
 
 	const startIndex = fileContent.indexOf(openTag);

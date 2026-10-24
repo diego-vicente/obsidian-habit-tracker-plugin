@@ -777,3 +777,510 @@ button.habit-tracker-card-btn:active {
 .habit-tracker-heatmap-cell.level-8 {
 	background: var(--interactive-accent);
 }
+
+/* ============================================================
+   Mobile adaptations
+   Cards with .is-mobile get touch-friendly controls:
+   - No drag (touch-action restored to auto)
+   - No hover effects
+   - Bigger checkbox touch target
+   - +/- buttons fill the control area (full width, half height each)
+   ============================================================ */
+
+/* Restore default touch behavior on mobile (no drag) */
+.habit-tracker-card.is-mobile {
+	touch-action: auto;
+}
+
+/* Disable hover highlight on mobile cards */
+.habit-tracker-card.is-mobile:hover {
+	border-color: var(--background-modifier-border);
+}
+
+.habit-tracker-card.is-mobile.completed:hover {
+	border-color: color-mix(in srgb, var(--fill-color) 30%, transparent);
+}
+
+/*
+ * Mobile controls container: reduced margin, no gap between buttons,
+ * stretches to fill the card height so buttons split the space evenly.
+ */
+.habit-tracker-card.is-mobile .habit-tracker-card-controls {
+	margin-left: 4px;
+	gap: 0;
+	align-self: stretch;
+	justify-content: stretch;
+}
+
+/*
+ * Mobile +/- buttons: fill the entire controls column.
+ * Each button takes full width and half the card height,
+ * stacked with merged borders.
+ */
+.habit-tracker-card.is-mobile button.habit-tracker-card-btn {
+	width: 32px;
+	flex: 1;
+	border-radius: 0;
+	font-size: 1em;
+}
+
+.habit-tracker-card.is-mobile button.habit-tracker-card-btn:first-of-type {
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+	border-bottom: none;
+}
+
+.habit-tracker-card.is-mobile button.habit-tracker-card-btn:last-of-type {
+	border-bottom-left-radius: 3px;
+	border-bottom-right-radius: 3px;
+}
+
+/*
+ * Mobile checkbox tap target: a larger surrounding area that
+ * forwards taps to the original checkbox inside it.
+ * Stretches to fill the controls column so the entire right
+ * edge of the card is tappable.
+ */
+.habit-tracker-checkbox-tap-target {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 1;
+	align-self: stretch;
+	padding: 0 8px;
+	cursor: pointer;
+}
+
+/* ============================================================
+   Mood Tracker
+   ============================================================ */
+
+/* RULER Mood Meter quadrant colors */
+:root {
+	--mood-red: #e74c3c;
+	--mood-yellow: #f1c40f;
+	--mood-green: #2ecc71;
+	--mood-blue: #3498db;
+	--mood-neutral: var(--text-faint);
+}
+
+.mood-tracker {
+	padding: 8px 4px;
+}
+
+/* ---- Pill grid: 3 dimension pills + add button ---- */
+
+.mood-tracker-pill-grid {
+	display: flex;
+	gap: 6px;
+	align-items: stretch;
+}
+
+.mood-tracker-pill {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 12px 8px 16px;
+	border-radius: 6px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	min-height: 48px;
+	user-select: none;
+	transition: box-shadow 0.15s ease;
+	box-shadow: inset 4px 0 0 0 var(--mood-neutral);
+}
+
+.mood-tracker-pill[data-quadrant="red"]    { box-shadow: inset 4px 0 0 0 var(--mood-red); }
+.mood-tracker-pill[data-quadrant="yellow"] { box-shadow: inset 4px 0 0 0 var(--mood-yellow); }
+.mood-tracker-pill[data-quadrant="green"]  { box-shadow: inset 4px 0 0 0 var(--mood-green); }
+.mood-tracker-pill[data-quadrant="blue"]   { box-shadow: inset 4px 0 0 0 var(--mood-blue); }
+
+.mood-tracker-pill-label {
+	font-size: 0.85em;
+	color: var(--text-muted);
+}
+
+.mood-tracker-pill-value {
+	font-size: 1.1em;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.mood-tracker-pill-value.unfilled {
+	color: var(--text-faint);
+}
+
+/* Add/edit button */
+button.mood-tracker-pill-add {
+	all: unset;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 48px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-secondary);
+	color: var(--text-muted);
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+button.mood-tracker-pill-add:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+button.mood-tracker-pill-add svg {
+	width: 24px;
+	height: 24px;
+}
+
+/* ---- Footer ---- */
+
+.mood-tracker-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 10px;
+}
+
+.mood-tracker-toolbar {
+	display: flex;
+	gap: 4px;
+}
+
+.mood-tracker .mood-tracker-view-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-secondary);
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.mood-tracker .mood-tracker-view-btn svg {
+	width: 16px;
+	height: 16px;
+}
+
+.mood-tracker .mood-tracker-view-btn:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.mood-tracker .mood-tracker-view-btn.active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.mood-tracker-quadrant-label {
+	font-size: 0.85em;
+	color: var(--text-muted);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.mood-tracker-quadrant-dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--mood-neutral);
+}
+
+.mood-tracker-quadrant-dot[data-quadrant="red"]    { background: var(--mood-red); }
+.mood-tracker-quadrant-dot[data-quadrant="yellow"] { background: var(--mood-yellow); }
+.mood-tracker-quadrant-dot[data-quadrant="green"]  { background: var(--mood-green); }
+.mood-tracker-quadrant-dot[data-quadrant="blue"]   { background: var(--mood-blue); }
+
+/* ---- Year-in-pixels grid ---- */
+
+.mood-tracker-pixels-view {
+	width: 100%;
+	overflow: hidden;
+}
+
+.mood-tracker-loading {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+.mood-tracker-pixels-grid {
+	display: grid;
+	grid-template-rows: repeat(7, 12px);
+	grid-template-columns: repeat(var(--pixel-columns, 20), 12px);
+	grid-auto-flow: column;
+	gap: 2px;
+}
+
+.mood-tracker-pixel {
+	width: 12px;
+	height: 12px;
+	border-radius: 2px;
+}
+
+.mood-tracker-pixel.no-data {
+	background: var(--background-secondary);
+}
+
+.mood-tracker-pixel.future {
+	background: transparent;
+}
+
+.mood-tracker-pixel.clickable {
+	cursor: pointer;
+}
+
+.mood-tracker-pixel.red    { background: var(--mood-red); }
+.mood-tracker-pixel.yellow { background: var(--mood-yellow); }
+.mood-tracker-pixel.green  { background: var(--mood-green); }
+.mood-tracker-pixel.blue   { background: var(--mood-blue); }
+
+/* ============================================================
+   Mood check-in modal
+   ============================================================ */
+
+.mood-modal {
+	padding: 8px 0;
+}
+
+.mood-modal-quadrant-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 16px;
+	font-size: 0.9em;
+	color: var(--text-muted);
+}
+
+.mood-modal-quadrant-hint {
+	color: var(--text-faint);
+	font-style: italic;
+}
+
+.mood-modal-quadrant-dot {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--mood-neutral);
+}
+
+.mood-modal-quadrant-dot[data-quadrant="red"]    { background: var(--mood-red); }
+.mood-modal-quadrant-dot[data-quadrant="yellow"] { background: var(--mood-yellow); }
+.mood-modal-quadrant-dot[data-quadrant="green"]  { background: var(--mood-green); }
+.mood-modal-quadrant-dot[data-quadrant="blue"]   { background: var(--mood-blue); }
+
+/* ---- Modal dimension rows ---- */
+
+.mood-modal-dimension-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.mood-modal-dimension-label {
+	font-size: 0.85em;
+	color: var(--text-muted);
+	width: 100px;
+	flex-shrink: 0;
+	text-align: right;
+}
+
+.mood-modal-emoji {
+	font-size: 1em;
+	flex-shrink: 0;
+	width: 20px;
+	text-align: center;
+}
+
+/* ---- Segment buttons (desktop) ---- */
+
+.mood-modal-segment-group {
+	display: flex;
+	gap: 4px;
+}
+
+button.mood-modal-segment-btn {
+	all: unset;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-secondary);
+	color: var(--text-muted);
+	font-size: 0.85em;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+button.mood-modal-segment-btn:hover {
+	border-color: var(--text-muted);
+	color: var(--text-normal);
+	background: var(--background-modifier-hover);
+}
+
+button.mood-modal-segment-btn.active {
+	background: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	font-weight: 600;
+}
+
+/* Quadrant-colored active buttons */
+button.mood-modal-segment-btn.active[data-quadrant="red"] {
+	background: var(--mood-red);
+	border-color: var(--mood-red);
+}
+button.mood-modal-segment-btn.active[data-quadrant="yellow"] {
+	background: var(--mood-yellow);
+	border-color: var(--mood-yellow);
+	color: #333;
+}
+button.mood-modal-segment-btn.active[data-quadrant="green"] {
+	background: var(--mood-green);
+	border-color: var(--mood-green);
+}
+button.mood-modal-segment-btn.active[data-quadrant="blue"] {
+	background: var(--mood-blue);
+	border-color: var(--mood-blue);
+}
+
+/* ---- Slider (mobile) ---- */
+
+.mood-modal-slider-wrapper {
+	flex: 1;
+}
+
+.mood-modal-slider {
+	width: 100%;
+	cursor: pointer;
+	accent-color: var(--interactive-accent);
+}
+
+.mood-modal-slider[data-quadrant="red"]    { accent-color: var(--mood-red); }
+.mood-modal-slider[data-quadrant="yellow"] { accent-color: var(--mood-yellow); }
+.mood-modal-slider[data-quadrant="green"]  { accent-color: var(--mood-green); }
+.mood-modal-slider[data-quadrant="blue"]   { accent-color: var(--mood-blue); }
+
+.mood-modal-slider-value {
+	font-size: 0.9em;
+	font-weight: 600;
+	color: var(--text-normal);
+	width: 20px;
+	text-align: center;
+	flex-shrink: 0;
+}
+
+/* ---- Modal tags ---- */
+
+.mood-modal-tags-section {
+	margin-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+	padding-top: 12px;
+}
+
+.mood-modal-tags-label {
+	display: block;
+	font-size: 0.85em;
+	color: var(--text-muted);
+	margin-bottom: 8px;
+}
+
+.mood-modal-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+button.mood-modal-tag {
+	all: unset;
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	padding: 5px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 14px;
+	background: var(--background-secondary);
+	color: var(--text-muted);
+	font-size: 0.85em;
+	cursor: pointer;
+	transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+button.mood-modal-tag:hover {
+	border-color: var(--text-muted);
+	color: var(--text-normal);
+}
+
+button.mood-modal-tag.active {
+	background: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+button.mood-modal-tag-add {
+	font-weight: 600;
+	font-size: 0.95em;
+}
+
+.mood-modal-tag-input {
+	width: 80px;
+	padding: 5px 10px;
+	border: 1px solid var(--interactive-accent);
+	border-radius: 14px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 0.85em;
+	outline: none;
+}
+
+/* ---- Mobile adaptations for modal ---- */
+
+.mood-modal.is-mobile .mood-modal-dimension-label {
+	width: 80px;
+	font-size: 0.8em;
+}
+
+.mood-modal.is-mobile button.mood-modal-tag {
+	padding: 8px 14px;
+	min-height: 40px;
+}
+
+.mood-modal.is-mobile button.mood-modal-segment-btn {
+	width: 36px;
+	height: 36px;
+}
+
+/* ---- Mobile adaptations for pill grid ---- */
+
+.mood-tracker.is-mobile .mood-tracker-pill-label {
+	font-size: 0.75em;
+}
+
+.mood-tracker.is-mobile button.mood-tracker-pill-add {
+	width: 52px;
+}
+
+.mood-tracker.is-mobile button.mood-tracker-pill-add svg {
+	width: 28px;
+	height: 28px;
+}

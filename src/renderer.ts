@@ -30,6 +30,7 @@ export function renderHabitTracker(
 
 	el.empty();
 	el.addClass("habit-tracker");
+	if (Platform.isMobile) el.addClass("is-mobile");
 
 	if (activeHabits.length === 0) {
 		const emptyMsg = el.createDiv({ cls: "habit-tracker-empty" });
@@ -225,8 +226,9 @@ function renderCard(
 		? (isCompleted ? MAX_PROGRESS_PERCENT : 0)
 		: Math.min(MAX_PROGRESS_PERCENT, Math.round((currentValue / habit.target) * MAX_PROGRESS_PERCENT));
 
+	const mobileCls = Platform.isMobile ? " is-mobile" : "";
 	const card = container.createDiv({
-		cls: `habit-tracker-card${isCompleted ? " completed" : ""}`,
+		cls: `habit-tracker-card${isCompleted ? " completed" : ""}${mobileCls}`,
 	});
 	applySpan(card, resolveSpan(habit));
 	card.style.setProperty("--progress", `${progressPercent}%`);
@@ -279,6 +281,19 @@ function renderCard(
 				completed: checked,
 			}, app, file);
 		});
+
+		// On mobile, wrap the checkbox in a larger tap target that forwards clicks
+		if (Platform.isMobile) {
+			const tapTarget = controlsEl.createDiv({ cls: "habit-tracker-checkbox-tap-target" });
+			tapTarget.appendChild(checkbox);
+			tapTarget.addEventListener("click", (e) => {
+				// If the tap hit the wrapper (not the checkbox itself), toggle the checkbox
+				if (e.target !== checkbox) {
+					e.stopPropagation();
+					checkbox.click();
+				}
+			});
+		}
 	} else {
 		const plusBtn = controlsEl.createEl("button", {
 			text: "+",
@@ -306,20 +321,32 @@ function renderCard(
 		plusBtn.addEventListener("click", (e) => updateValue(STEP, e));
 	}
 
-	// -- Drag to adjust (non-boolean only) --
-	if (!isBooleanHabit) {
+	// -- Drag to adjust (non-boolean only, desktop only) --
+	if (!isBooleanHabit && !Platform.isMobile) {
 		setupDragToAdjust(card, habit, data, app, file);
 	}
 
-	// -- Click on info area to open modal --
-	infoEl.addEventListener("click", (e) => {
-		if (card.dataset["dragged"] === "true") {
-			card.dataset["dragged"] = "false";
-			return;
-		}
-		e.preventDefault();
-		new HabitDetailModal(app, habit, data, file).open();
-	});
+	// -- Click to open modal --
+	if (Platform.isMobile) {
+		// On mobile, tap anywhere on the card (except controls and the habit link) opens the modal
+		card.addEventListener("click", (e) => {
+			const target = e.target as HTMLElement;
+			if (target.closest(".habit-tracker-card-controls")) return;
+			if (target.closest(".habit-tracker-card-name")) return;
+			e.preventDefault();
+			new HabitDetailModal(app, habit, data, file).open();
+		});
+	} else {
+		// On desktop, only the info area opens the modal (with drag suppression)
+		infoEl.addEventListener("click", (e) => {
+			if (card.dataset["dragged"] === "true") {
+				card.dataset["dragged"] = "false";
+				return;
+			}
+			e.preventDefault();
+			new HabitDetailModal(app, habit, data, file).open();
+		});
+	}
 }
 
 /**

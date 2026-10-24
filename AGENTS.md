@@ -242,6 +242,10 @@ this.registerInterval(window.setInterval(() => { /* ... */ }, 1000));
 - Settings not persisting: ensure `loadData`/`saveData` are awaited and you re-render the UI after changes.
 - Mobile-only issues: confirm you're not using desktop-only APIs; check `isDesktopOnly` and adjust.
 
+## Plugin documentation
+
+See [PLUGIN.md](./PLUGIN.md) for comprehensive documentation of the habit tracker plugin: data model, vault conventions, views, architecture, styling guidelines, and known issues.
+
 ## References
 
 - Obsidian sample plugin: https://github.com/obsidianmd/obsidian-sample-plugin

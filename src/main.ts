@@ -4,6 +4,9 @@ import { CODE_BLOCK_LANGUAGE } from "./types";
 import { parseDailyHabitData, createEmptyDailyData } from "./parser";
 import { extractDateFromFilename, detectBlockContext } from "./habits";
 import { renderHabitTracker, renderHabitNoteView, renderSectionNoteView } from "./renderer";
+import { MOOD_CODE_BLOCK_LANGUAGE } from "./mood/types";
+import { parseMoodEntries } from "./mood/parser";
+import { renderMoodTracker } from "./mood/renderer";
 
 export default class HabitTrackerPlugin extends Plugin {
 	settings: HabitTrackerSettings;
@@ -16,6 +19,14 @@ export default class HabitTrackerPlugin extends Plugin {
 			CODE_BLOCK_LANGUAGE,
 			(source: string, el: HTMLElement, ctx: MarkdownPostProcessorContext) => {
 				this.processHabitTrackerBlock(source, el, ctx);
+			},
+		);
+
+		// Register the code block processor for ```dvicente-mood-tracker blocks
+		this.registerMarkdownCodeBlockProcessor(
+			MOOD_CODE_BLOCK_LANGUAGE,
+			(source: string, el: HTMLElement, ctx: MarkdownPostProcessorContext) => {
+				this.processMoodTrackerBlock(source, el, ctx);
 			},
 		);
 
@@ -66,6 +77,17 @@ export default class HabitTrackerPlugin extends Plugin {
 				break;
 			}
 		}
+	}
+
+	private processMoodTrackerBlock(
+		source: string,
+		el: HTMLElement,
+		ctx: MarkdownPostProcessorContext,
+	): void {
+		const file = this.resolveSourceFile(ctx);
+		const date = this.resolveDateFromContext(ctx, file);
+		const entries = parseMoodEntries(source);
+		renderMoodTracker(entries, el, date, this.app, file, this.settings);
 	}
 
 	/**
