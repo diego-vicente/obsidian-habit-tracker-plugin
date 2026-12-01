@@ -1,90 +1,96 @@
-# Obsidian Sample Plugin
+# Habit Tracker
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+Track daily habits and mood check-ins in [Obsidian](https://obsidian.md) daily notes, with inline code blocks and GitHub-style history graphs.
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+Status: in use in the author's vault. Not published in the Obsidian community plugin list.
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+## What it does
 
-## First time developing plugins?
+- **Habits as notes.** Every note with `type: "[[Habit]]"` in its frontmatter is a habit, with a start date, an optional end date, a daily target and a unit.
+- **Daily tracker.** A `dvicente-habit-tracker` block in a daily note shows a card for each habit that is active on that date. Boolean habits get a checkbox; valued habits get +/- buttons, and on desktop you can also drag a card sideways to change its value. Values are written back as JSON into the block.
+- **Sections.** Habits are grouped by their `section`, with collapsible headers. A pencil button on each header opens an editor to reorder habits and set card widths, saved to frontmatter.
+- **Heatmaps.** A toggle switches the daily block to a contribution graph per habit, built from all daily notes. Select a cell to open that day's note. The same block placed in a habit note shows that habit's heatmap; placed in a section note, it shows the heatmaps of that section's habits.
+- **Mood tracker.** A `dvicente-mood-tracker` block records one or more check-ins per day: pleasantness, energy and anxiety on a 1-7 scale, plus context tags. It shows the day's averages and the RULER mood meter zone, and a year-in-pixels view colored by zone.
 
-Quick starting guide for new plugin devs:
+## Installation
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+Build from source:
 
-## Releasing new releases
-
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
-
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
-
-## Adding your plugin to the community plugin list
-
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
-
-## How to use
-
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
-
-## Manually installing the plugin
-
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
-
-## Improve code quality with eslint
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
-
-## Funding URL
-
-You can include funding URLs where people who use your plugin can financially support it.
-
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
-
-```json
-{
-    "fundingUrl": "https://buymeacoffee.com"
-}
+```bash
+npm ci && npm run build
 ```
 
-If you have multiple URLs, you can also do:
+Copy `main.js`, `manifest.json` and `styles.css` to `<vault>/.obsidian/plugins/dvicente-habit-tracker/`, then enable **Habit Tracker** in **Settings → Community plugins**.
 
-```json
-{
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
-}
+## Settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| Daily notes folder | `Personal/Journal` | Folder scanned for daily notes (`YYYY-MM-DD.md`) to build heatmaps and the year-in-pixels view. |
+| Common tags | `social, exercise, nature, work, rest, creative` | Comma-separated tags shown as toggle pills in the mood check-in. |
+
+## Usage
+
+### Habit notes
+
+```yaml
+type: "[[Habit]]"
+section: "[[Self-improvement]]"  # optional, defaults to "Other"
+start_date: 2026-03-02           # inclusive
+end_date: 2026-12-31             # optional, inclusive
+target: 10                       # defaults to 1
+unit: "page/pages"               # "singular/plural"; omit for a checkbox habit
+span: half                       # optional card width: 1, half, 2 or full
+span_mobile: full                # optional width override on mobile
 ```
 
-## API Documentation
+A section note can set `order` (a list of habit names) and `habit_section_sorting` (a number; lower sorts first).
 
-See https://docs.obsidian.md
+### Habit block
+
+Add an empty block to a daily note named `YYYY-MM-DD.md`; the plugin fills it in as you track:
+
+````markdown
+```dvicente-habit-tracker
+{
+  "date": "2026-03-03",
+  "entries": [
+    { "habit": "Read", "value": 5, "completed": false }
+  ]
+}
+```
+````
+
+### Mood block
+
+````markdown
+```dvicente-mood-tracker
+[
+  {
+    "time": "09:15:00",
+    "pleasantness": 5,
+    "energy": 3,
+    "anxiety": 2,
+    "tags": ["rest"],
+    "good_thing": ""
+  }
+]
+```
+````
+
+Select **+** to add a check-in. A value of `0` means not set.
+
+See [PLUGIN.md](PLUGIN.md) for the full habit data model, views, architecture and known issues.
+
+## Development
+
+```bash
+npm ci
+npm run dev    # watch build
+npm run build  # type-check and production build
+npm run lint
+```
+
+## License
+
+[0-BSD](LICENSE).
